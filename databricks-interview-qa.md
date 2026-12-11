@@ -79,11 +79,6 @@ DESCRIBE DETAIL silver.customers;    -- location, number of files, size
 - **Job cluster**: created when a Workflow job starts, **deleted when the job ends**. Good for **scheduled production jobs**. Cheaper DBU rate and clean every run.
 - **Serverless**: Databricks manages the machines. Starts in seconds, no cluster config. Good for SQL warehouses, quick jobs, notebooks, and when you do not want to tune clusters. You pay only while it runs.
 
-**Analogy**
-- All-purpose = your own car parked outside the office, always ready, but you pay parking all day.
-- Job cluster = a taxi booked for one trip, gone after the trip.
-- Serverless = Uber that arrives in 10 seconds and you never think about the car.
-
 **🎤 Say this in the interview**
 "I use all-purpose clusters only for development, with auto-terminate. Production runs on job clusters because they are cheaper, isolated, and destroyed after the run. In my project, our Workflow ran on an autoscaling r6g job cluster with 2 to 10 workers. Serverless is a good choice for SQL warehouses and short jobs where fast start-up matters more than fine control. I also practised on Databricks Free Edition, which is fully serverless."
 
