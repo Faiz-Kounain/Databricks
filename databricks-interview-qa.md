@@ -252,12 +252,9 @@ VACUUM silver.sales RETAIN 240 HOURS;
 
 ## Q9. Managed vs external tables: what happens when you DROP each?
 
-**Simple idea**
-- **Managed table**: Databricks / Unity Catalog decides where the files live (managed storage). **DROP TABLE deletes the table and the data files** (in UC, files are removed after a short grace period, and you can `UNDROP` within 7 days).
-- **External table**: **you** give the location (`LOCATION 's3://...'`). **DROP TABLE removes only the table definition**. The files stay in S3.
+" In Databricks, managed tables are tables where Databricks manages both metadata and underlying data files. When we drop a managed table, both metadata and data are deleted.
 
-**Analogy**
-Managed = renting a furnished flat; when you leave, the furniture goes too. External = you bring your own furniture; when you leave, you take it with you.
+In external tables, Databricks manages only the metadata, while the underlying data is stored in a user-defined external location such as S3 or ADLS. When we drop an external table, only the metadata is removed; the actual data files remain in cloud storage."
 
 **Tiny example**
 ```sql
